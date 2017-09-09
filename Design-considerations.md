@@ -1,9 +1,10 @@
-Here are a collection of thoughts and ideas about the design of this library.
+Here are a collection of thoughts and ideas about the design of this library. Why would we consider building it?
 
-## `expect()` as main entry point (not `assertThat`)
-I like using `expect()` as a main entry point.
-- It's how RSpec, Jasmine, Chai, Jest, et. al. express their assertions, so it fits in nicely with Spectrum.
+## `expect()` as main entry point for familiarity across other spec-style runners
+
+- It's how RSpec, Jasmine, Chai, Jest, et. al. express their assertions, so it fits in nicely with Spectrum. Switchers and polyglots will have little mental overhead getting up to speed.
 - `assertThat` and `assertWhatever*` are already way overloaded in the Java world. Wait, which one did I import?
+- Using a different entry point allows us to define different semantics if we like. For example, maybe the default is to run all assertions in a test rather than stopping on the first failure. A different keyword makes that less unexpected.
 
 ## Dead-simple extensibility
 
@@ -13,4 +14,4 @@ It would be wonderful if writing a custom assertion was so easy people do it all
 
 ## Failure messages matter
 
-Too much time gets wasted trying to decipher why a test failed. Let's provide really helpful messages so developers can see right away what's wrong, without having to jump between the code, stacktrace, console, and back. This level of clarity may mean sacrificing abstraction or purity of implementation, since fewer messages can be reused and repurposed.
+Too much time gets wasted trying to decipher why a test failed. Let's provide really helpful messages so developers can see right away what's wrong, without having to jump between the code, stacktrace, console, and back. This level of clarity may mean sacrificing abstraction or purity of implementation, since fewer messages can be reused and repurposed. IMHO, the error messages from JUnit, Hamcrest, and even AssertJ leave something to be desired.
